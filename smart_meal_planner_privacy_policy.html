@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Smart Meal Planner</title>
+  <style>
+    :root {
+      --primary: #FF8457;
+      --primary-dark: #E8683B;
+      --primary-light: #FFE4D6;
+      --ink: #241C18;
+      --ink-soft: #5C5049;
+      --paper: #FFFBF7;
+      --paper-alt: #FFF3EC;
+      --line: #F0DED2;
+      --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Source Serif 4', 'Georgia', serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .eyebrow,
+    nav,
+    .tag,
+    .label {
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    a {
+      color: var(--primary-dark);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* ---------- Header ---------- */
+    header.hero {
+      position: relative;
+      padding: 5rem 1.5rem 4.5rem;
+      background:
+        radial-gradient(120% 140% at 12% -10%, var(--primary-light) 0%, transparent 55%),
+        var(--paper);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .78rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: .4rem .8rem;
+      border-radius: 100px;
+      margin-bottom: 1.75rem;
+    }
+
+    .eyebrow .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+      line-height: 1.08;
+      margin: 0 0 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--primary-dark);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.6rem;
+      font-size: .92rem;
+      color: var(--ink-soft);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .hero-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-blob {
+      position: absolute;
+      top: -60px;
+      right: -90px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: conic-gradient(from 120deg, var(--primary), #FFC08A, var(--primary));
+      opacity: .16;
+      filter: blur(4px);
+    }
+
+    /* ---------- Layout ---------- */
+    .layout {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 3.5rem;
+      padding: 3.5rem 1.5rem 6rem;
+    }
+
+    @media (max-width:860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding-top: 2rem;
+      }
+    }
+
+    /* ---------- TOC / nav ---------- */
+    nav.toc {
+      position: sticky;
+      top: 1.75rem;
+      align-self: start;
+      font-family: 'Inter', sans-serif;
+    }
+
+    @media (max-width:860px) {
+      nav.toc {
+        position: static;
+      }
+    }
+
+    nav.toc .toc-label {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: .9rem;
+      display: block;
+    }
+
+    nav.toc ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 2px solid var(--line);
+    }
+
+    nav.toc li {
+      margin: 0;
+    }
+
+    nav.toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: .9rem;
+      font-weight: 500;
+      padding: .5rem 0 .5rem 1rem;
+      border-left: 2px solid transparent;
+      margin-left: -2px;
+      transition: color .15s ease, border-color .15s ease;
+    }
+
+    nav.toc a:hover,
+    nav.toc a.active {
+      color: var(--primary-dark);
+      border-left-color: var(--primary);
+    }
+
+    nav.toc .toc-num {
+      font-family: var(--mono);
+      color: var(--primary);
+      margin-right: .5rem;
+      font-size: .78rem;
+    }
+
+    /* ---------- Content ---------- */
+    main {
+      min-width: 0;
+    }
+
+    .intro-card {
+      background: var(--paper-alt);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 3rem;
+      font-size: .98rem;
+      color: var(--ink-soft);
+    }
+
+    .intro-card strong {
+      color: var(--ink);
+    }
+
+    section.policy-section {
+      padding-top: 2.6rem;
+      margin-top: 2.6rem;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 1.5rem;
+    }
+
+    section.policy-section:first-of-type {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: .85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: .98rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 1.6rem 0 .6rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--ink);
+    }
+
+    ul {
+      margin: 0 0 1rem;
+      padding-left: 1.3rem;
+    }
+
+    li {
+      margin-bottom: .4rem;
+    }
+
+    .callout {
+      display: flex;
+      gap: .9rem;
+      background: #FFF7F0;
+      border: 1px solid var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.2rem 0;
+      font-size: .94rem;
+    }
+
+    .callout .icon {
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    .callout p {
+      margin: 0;
+    }
+
+    /* permissions table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.2rem 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Inter', sans-serif;
+      font-size: .88rem;
+      min-width: 480px;
+    }
+
+    thead th {
+      text-align: left;
+      background: var(--paper-alt);
+      color: var(--ink-soft);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: .72rem;
+      padding: .85rem 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody td {
+      padding: .85rem 1.1rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    code.perm {
+      font-family: var(--mono);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: .15rem .45rem;
+      border-radius: 5px;
+      font-size: .8rem;
+      white-space: nowrap;
+    }
+
+    .not-collected {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 1.2rem;
+    }
+
+    .not-collected span {
+      font-family: 'Inter', sans-serif;
+      font-size: .82rem;
+      color: var(--ink-soft);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 100px;
+      padding: .4rem .85rem;
+      text-decoration: line-through;
+      text-decoration-color: #D8C8BC;
+    }
+
+    .contact-card {
+      margin-top: 3rem;
+      background: var(--ink);
+      color: #FFF3EC;
+      border-radius: 18px;
+      padding: 2.4rem 2.2rem;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      color: #fff;
+      margin-bottom: .5rem;
+    }
+
+    .contact-card p {
+      color: #E8D8CE;
+      max-width: 440px;
+      margin: 0 auto 1.4rem;
+    }
+
+    .contact-card a.mail-btn {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: .92rem;
+      background: var(--primary);
+      color: var(--ink);
+      padding: .8rem 1.6rem;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .contact-card a.mail-btn:hover {
+      background: #FFC08A;
+      transform: translateY(-1px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      font-family: 'Inter', sans-serif;
+      font-size: .82rem;
+      color: var(--ink-soft);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+
+    ::selection {
+      background: var(--primary-light);
+      color: var(--ink);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-blob" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <span class="eyebrow"><span class="dot"></span>Legal &amp; Privacy</span>
+      <h1>How Smart Meal Planner<br>handles <em>your data</em></h1>
+      <div class="hero-meta">
+        <span><strong>Last updated</strong>&nbsp;July 8, 2026</span>
+        <span><strong>Applies to</strong>&nbsp;Smart Meal Planner mobile app</span>
+        <span><strong>Contact</strong>&nbsp;<a href="mailto:info@elexoft.com">info@elexoft.com</a></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Table of contents">
+      <span class="toc-label">On this page</span>
+      <ol>
+        <li><a href="#s1"><span class="toc-num">01</span>Information We Collect</a></li>
+        <li><a href="#s2"><span class="toc-num">02</span>How We Use Information</a></li>
+        <li><a href="#s3"><span class="toc-num">03</span>AI-Generated Content</a></li>
+        <li><a href="#s4"><span class="toc-num">04</span>Data Storage &amp; Security</a></li>
+        <li><a href="#s5"><span class="toc-num">05</span>Data Sharing</a></li>
+        <li><a href="#s6"><span class="toc-num">06</span>Retention &amp; Deletion</a></li>
+        <li><a href="#s7"><span class="toc-num">07</span>Children's Privacy</a></li>
+        <li><a href="#s8"><span class="toc-num">08</span>Your Rights</a></li>
+        <li><a href="#s9"><span class="toc-num">09</span>Policy Changes</a></li>
+        <li><a href="#s10"><span class="toc-num">10</span>Contact Us</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <div class="intro-card">
+        This Privacy Policy describes how <strong>Smart Meal Planner</strong> ("the App," "we," "us," or "our")
+        collects, uses, and protects your information when you use our mobile application. By using Smart Meal Planner,
+        you agree to the collection and use of information in accordance with this policy.
+      </div>
+      <section class="policy-section" id="s1">
+        <div class="sec-head"><span class="sec-num">01</span>
+          <h2>Information We Collect</h2>
+        </div>
+
+        <h3>1.1 Account Information</h3>
+        <p>When you sign up, we collect information through Firebase Authentication, which may include:</p>
+        <ul>
+          <li>Your name</li>
+          <li>Email address</li>
+          <li>Password (securely managed by Firebas, we do not store your raw password)</li>
+        </ul>
+
+        <h3>1.2 Profile Information</h3>
+        <p>To personalize your meal suggestions and health tips, we ask you to create a profile which may include:</p>
+        <ul>
+          <li>Dietary preferences</li>
+          <li>Health goals</li>
+          <li>Your country</li>
+        </ul>
+        <p>This information is stored securely using Firebase Firestore, a cloud database provided by Google.</p>
+
+        <h3>1.3 Information Sent to AI Services</h3>
+        <p>To generate personalized meal suggestions and health tips, relevant parts of your profile data are sent to
+          OpenAI's API for processing. OpenAI processes this data to generate the AI content but does not use it to
+          identify you personally within the App.</p>
+        <div class="callout">
+          <span class="icon">↗</span>
+          <p>Please review <a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">OpenAI's
+              Privacy Policy</a> for details on how they handle data submitted through their API.</p>
+        </div>
+
+        <h3>1.4 Device Permissions</h3>
+        <p>Our App requests the following permissions to provide reminder functionality:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="perm">INTERNET</code></td>
+                <td>To connect to Firebase and OpenAI services</td>
+              </tr>
+              <tr>
+                <td><code class="perm">POST_NOTIFICATIONS</code></td>
+                <td>To send you healthy tips</td>
+              </tr>
+              <tr>
+                <td><code class="perm">SCHEDULE_EXACT_ALARM</code> / <code class="perm">USE_EXACT_ALARM</code></td>
+                <td>To schedule reminders at precise times</td>
+              </tr>
+              <tr>
+                <td><code class="perm">RECEIVE_BOOT_COMPLETED</code></td>
+                <td>To reschedule reminders after your device restarts</td>
+              </tr>
+              <tr>
+                <td><code class="perm">REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code></td>
+                <td>To ensure reminders are delivered reliably even when battery optimization is active</td>
+              </tr>
+              <tr>
+                <td><code class="perm">VIBRATE</code></td>
+                <td>To alert you when a notification or reminder is received</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:1rem;">We do not access:</p>
+        <div class="not-collected">
+          <span>Camera</span>
+          <span>Contacts</span>
+          <span>Location</span>
+          <span>Photos</span>
+          <span>Microphone</span>
+          <span>Call / SMS data</span>
+        </div>
+      </section>
+
+      <section class="policy-section" id="s2">
+        <div class="sec-head"><span class="sec-num">02</span>
+          <h2>How We Use Your Information</h2>
+        </div>
+        <p>We use the information we collect to:</p>
+        <ul>
+          <li>Create and manage your account</li>
+          <li>Generate personalized AI-based meal suggestions and health tips</li>
+          <li>Send you reminder notifications about healthy habits</li>
+          <li>Maintain, improve, and troubleshoot the App</li>
+          <li>Ensure the security of your account</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" id="s3">
+        <div class="sec-head"><span class="sec-num">03</span>
+          <h2>Important Note About AI-Generated Content</h2>
+        </div>
+        <p>Meal suggestions and tips provided in this App are generated using artificial intelligence (OpenAI). While we
+          strive to provide helpful and accurate suggestions, AI-generated content may contain errors, inaccuracies, or
+          advice that is not suitable for your specific health condition.</p>
+        <div class="callout">
+          <span class="icon">⚠</span>
+          <p>This App does not provide medical or professional nutritional advice. Always consult a qualified doctor,
+            dietitian, or healthcare professional before making significant changes to your diet, especially if you have
+            allergies, medical conditions, or specific health concerns.</p>
+        </div>
+      </section>
+
+      <section class="policy-section" id="s4">
+        <div class="sec-head"><span class="sec-num">04</span>
+          <h2>Data Storage and Security</h2>
+        </div>
+        <p>Your account and profile data are stored using Firebase Authentication and Firebase Firestore, both provided
+          by Google. Google maintains its own security and privacy safeguards, which you can review on the <a
+            href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy and
+            Security page</a>.</p>
+        <p>We implement reasonable technical and organizational measures to protect your data from unauthorized access,
+          alteration, or disclosure.</p>
+        <p>No method of electronic storage or transmission is 100% secure, and we cannot guarantee absolute security.
+        </p>
+      </section>
+
+      <section class="policy-section" id="s5">
+        <div class="sec-head"><span class="sec-num">05</span>
+          <h2>Data Sharing</h2>
+        </div>
+        <p>We do not sell your personal information. We share data only with the following third-party service
+          providers, solely to operate the App:</p>
+        <ul>
+          <li><strong>Firebase (Google)</strong> — authentication and data storage</li>
+          <li><strong>OpenAI</strong> — processing profile data to generate meal suggestions and tips</li>
+        </ul>
+        <p>We do not share your data with advertisers or other third parties for marketing purposes.</p>
+      </section>
+
+      <section class="policy-section" id="s6">
+        <div class="sec-head"><span class="sec-num">06</span>
+          <h2>Data Retention and Deletion</h2>
+        </div>
+        <p>We retain your account and profile information for as long as your account is active. If you wish to delete
+          your account and associated data, please contact us at <a href="mailto:info@elexoft.com">info@elexoft.com</a>,
+          and we will process your request within a reasonable time frame.</p>
+      </section>
+
+      <section class="policy-section" id="s7">
+        <div class="sec-head"><span class="sec-num">07</span>
+          <h2>Children's Privacy</h2>
+        </div>
+        <p>Smart Meal Planner is not specifically directed at children under the age of 13, and we do not knowingly
+          collect personal information from children under 13. If you believe a child has provided us with personal
+          information, please contact us so we can remove it.</p>
+      </section>
+
+      <section class="policy-section" id="s8">
+        <div class="sec-head"><span class="sec-num">08</span>
+          <h2>Your Rights</h2>
+        </div>
+        <p>Depending on your location, you may have rights regarding your personal data, including the right to:</p>
+        <ul>
+          <li>Access the personal data we hold about you</li>
+          <li>Request correction of inaccurate data</li>
+          <li>Request deletion of your data</li>
+          <li>Withdraw consent for data processing (which may limit App functionality)</li>
+        </ul>
+        <p>To exercise these rights, contact us at <a href="mailto:info@elexoft.com">info@elexoft.com</a>.</p>
+      </section>
+
+      <section class="policy-section" id="s9">
+        <div class="sec-head"><span class="sec-num">09</span>
+          <h2>Changes to This Privacy Policy</h2>
+        </div>
+        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated
+          "Last Updated" date. We encourage you to review this policy periodically.</p>
+      </section>
+
+      <section class="policy-section" id="s10">
+        <div class="contact-card">
+          <h2>Questions about your data?</h2>
+          <p>Reach out and we'll get back to you within a reasonable time frame.</p>
+          <a class="mail-btn" href="mailto:info@elexoft.com">Email info@elexoft.com</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    © 2026 Smart Meal Planner. All rights reserved.
+  </footer>
+
+  <script>
+    // Highlight active TOC link on scroll
+    const sections = document.querySelectorAll('.policy-section[id]');
+    const links = document.querySelectorAll('nav.toc a');
+    const setActive = () => {
+      let current = '';
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 120) current = sec.id;
+      });
+      links.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    };
+    document.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  </script>
+
+</body>
+
+</html>
